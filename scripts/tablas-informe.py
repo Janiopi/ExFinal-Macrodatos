@@ -95,12 +95,13 @@ q3_phases = [row for row in read("corridas") if row["consulta"] == "Q3"]
 if q3_phases:
     tables.append("En Q3, la preparación incluye la lectura y la carga en caché. "
                   "El ajuste abarca el entrenamiento y la validación de los bosques candidatos.")
-    tables.append(r"\enlargethispage{17mm}")
 table("Fases de Q3, mediana de las repeticiones medidas",
       ["Consulta", "Perfil", "Preparación (s)", "Ajuste (s)", "Evaluación (s)"],
       [[model, profile(mode), *(number(med(rows, key), 2) for key in
                                 ("preparacion_s", "ajuste_s", "evaluacion_s"))]
        for (model, mode), rows in group(q3_phases, ("consulta", "perfil"))])
+if q3_phases:
+    tables[-1] = r"\enlargethispage{17mm}" + "\n" + tables[-1]
 executor_groups = group(read("ejecutores"), ("consulta", "perfil", "host"))
 table("Tareas exitosas por ejecutor, mediana de las repeticiones",
       ["Consulta", "Perfil / host", "Tareas", "Tiempo (ms)", "CPU (ms)"],

@@ -1,1 +1,2 @@
 /CC531A-SIEN-HIS-2026-I.zip filter=lfs diff=lfs merge=lfs -text
+/entrega/graficos/*.csv -text
