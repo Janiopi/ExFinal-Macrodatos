@@ -1,0 +1,9 @@
+{
+  "name": "cc531a-sien-his",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "pptxgenjs": "4.0.1"
+  }
+}
