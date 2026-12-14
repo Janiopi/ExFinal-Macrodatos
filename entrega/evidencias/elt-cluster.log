@@ -1,0 +1,260 @@
+26/12/13 19:57:34 INFO HiveConf: Found configuration file null
+26/12/13 19:57:35 INFO SparkContext: Running Spark version 3.5.8
+26/12/13 19:57:35 INFO SparkContext: OS info Linux, 5.15.0-198-generic, amd64
+26/12/13 19:57:35 INFO SparkContext: Java version 11.0.32.1
+26/12/13 19:57:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/13 19:57:35 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/13 19:57:35 INFO ResourceUtils: ==============================================================
+26/12/13 19:57:35 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/13 19:57:35 INFO ResourceUtils: ==============================================================
+26/12/13 19:57:35 INFO SparkContext: Submitted application: SIEN catálogo parquet
+26/12/13 19:57:35 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 512, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/13 19:57:35 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/13 19:57:35 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/13 19:57:35 INFO SecurityManager: Changing view acls to: master
+26/12/13 19:57:35 INFO SecurityManager: Changing modify acls to: master
+26/12/13 19:57:35 INFO SecurityManager: Changing view acls groups to: 
+26/12/13 19:57:35 INFO SecurityManager: Changing modify acls groups to: 
+26/12/13 19:57:35 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: master; groups with view permissions: EMPTY; users with modify permissions: master; groups with modify permissions: EMPTY
+26/12/13 19:57:36 INFO Utils: Successfully started service 'sparkDriver' on port 37211.
+26/12/13 19:57:36 INFO SparkEnv: Registering MapOutputTracker
+26/12/13 19:57:36 INFO SparkEnv: Registering BlockManagerMaster
+26/12/13 19:57:36 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/13 19:57:36 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/13 19:57:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/13 19:57:36 INFO DiskBlockManager: Created local directory at /home/master/spark-tmp/blockmgr-a33893f1-b11c-45ed-b759-5250df57ffb1
+26/12/13 19:57:36 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/12/13 19:57:36 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/13 19:57:36 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/13 19:57:36 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/13 19:57:36 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+26/12/13 19:57:36 INFO SparkContext: Added JAR file:/home/master/cc531-final/build/sien.jar at spark://master:37211/jars/sien.jar with timestamp 1797191855196
+26/12/13 19:57:36 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://master:7077...
+26/12/13 19:57:36 INFO TransportClientFactory: Successfully created connection to master/192.168.56.10:7077 after 43 ms (0 ms spent in bootstraps)
+26/12/13 19:57:36 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261213195736-0007
+26/12/13 19:57:36 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35251.
+26/12/13 19:57:36 INFO NettyBlockTransferService: Server created on master:35251
+26/12/13 19:57:36 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/13 19:57:37 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, master, 35251, None)
+26/12/13 19:57:37 INFO BlockManagerMasterEndpoint: Registering block manager master:35251 with 127.2 MiB RAM, BlockManagerId(driver, master, 35251, None)
+26/12/13 19:57:37 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, master, 35251, None)
+26/12/13 19:57:37 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, master, 35251, None)
+26/12/13 19:57:37 INFO SingleEventLogFileWriter: Logging events to file:/home/master/cc531-final/runtime/cluster/eventos/app-20261213195736-0007.lz4.inprogress
+26/12/13 19:57:37 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/13 19:57:42 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/13 19:58:00 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/13 19:58:15 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/13 19:58:30 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/13 19:58:45 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/13 19:59:00 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
++---------------------------------+------+
+|archivo_origen                   |count |
++---------------------------------+------+
+|Niños%20Amazonas.csv             |36913 |
+|Niños%20Ancash.csv               |56471 |
+|Niños%20Apurimac.csv             |24896 |
+|Niños%20Arequipa.csv             |46031 |
+|Niños%20Ayacucho.csv             |35588 |
+|Niños%20Cajamarca.csv            |90142 |
+|Niños%20Callao.csv               |32397 |
+|Niños%20Cusco.csv                |60124 |
+|Niños%20Huancavelica.csv         |21305 |
+|Niños%20Huanuco.csv              |49451 |
+|Niños%20Ica.csv                  |39450 |
+|Niños%20Junin.csv                |60916 |
+|Niños%20La%20Libertad.csv        |88103 |
+|Niños%20Lambayeque.csv           |54755 |
+|Niños%20Lima%20Diris%20Centro.csv|51654 |
+|Niños%20Lima%20Diris%20Este.csv  |40786 |
+|Niños%20Lima%20Diris%20Norte.csv |65430 |
+|Niños%20Lima%20Diris%20Sur.csv   |55853 |
+|Niños%20Lima%20Region.csv        |50058 |
+|Niños%20Loreto.csv               |79578 |
+|Niños%20Madre%20De%20Dios.csv    |12504 |
+|Niños%20Moquegua.csv             |6261  |
+|Niños%20Pasco.csv                |15054 |
+|Niños%20Piura.csv                |108375|
+|Niños%20Puno.csv                 |44250 |
+|Niños%20San%20Martin.csv         |60569 |
+|Niños%20Tacna.csv                |10383 |
+|Niños%20Tumbes.csv               |11455 |
+|Niños%20Ucayali.csv              |37673 |
++---------------------------------+------+
+
+26/12/13 19:59:36 INFO HiveConf: Found configuration file null
+26/12/13 19:59:36 INFO SparkContext: Running Spark version 3.5.8
+26/12/13 19:59:36 INFO SparkContext: OS info Linux, 5.15.0-198-generic, amd64
+26/12/13 19:59:36 INFO SparkContext: Java version 11.0.32.1
+26/12/13 19:59:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/13 19:59:36 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/13 19:59:36 INFO ResourceUtils: ==============================================================
+26/12/13 19:59:36 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/13 19:59:36 INFO ResourceUtils: ==============================================================
+26/12/13 19:59:36 INFO SparkContext: Submitted application: SIEN catálogo elt
+26/12/13 19:59:36 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 512, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/13 19:59:36 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/13 19:59:36 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/13 19:59:36 INFO SecurityManager: Changing view acls to: master
+26/12/13 19:59:36 INFO SecurityManager: Changing modify acls to: master
+26/12/13 19:59:36 INFO SecurityManager: Changing view acls groups to: 
+26/12/13 19:59:36 INFO SecurityManager: Changing modify acls groups to: 
+26/12/13 19:59:36 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: master; groups with view permissions: EMPTY; users with modify permissions: master; groups with modify permissions: EMPTY
+26/12/13 19:59:37 INFO Utils: Successfully started service 'sparkDriver' on port 41785.
+26/12/13 19:59:37 INFO SparkEnv: Registering MapOutputTracker
+26/12/13 19:59:37 INFO SparkEnv: Registering BlockManagerMaster
+26/12/13 19:59:37 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/13 19:59:37 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/13 19:59:37 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/13 19:59:37 INFO DiskBlockManager: Created local directory at /home/master/spark-tmp/blockmgr-5c9beb28-0d3c-498d-af13-a170afd58bc2
+26/12/13 19:59:37 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/12/13 19:59:37 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/13 19:59:37 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/13 19:59:37 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/13 19:59:37 INFO SparkContext: Added JAR file:/home/master/cc531-final/build/sien.jar at spark://master:41785/jars/sien.jar with timestamp 1797191976494
+26/12/13 19:59:37 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://master:7077...
+26/12/13 19:59:37 INFO TransportClientFactory: Successfully created connection to master/192.168.56.10:7077 after 44 ms (0 ms spent in bootstraps)
+26/12/13 19:59:38 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261213195938-0008
+26/12/13 19:59:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261213195938-0008/0 on worker-20261213155701-192.168.56.12-37573 (192.168.56.12:37573) with 1 core(s)
+26/12/13 19:59:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20261213195938-0008/0 on hostPort 192.168.56.12:37573 with 1 core(s), 512.0 MiB RAM
+26/12/13 19:59:38 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261213195938-0008/1 on worker-20261213155636-192.168.56.11-38227 (192.168.56.11:38227) with 1 core(s)
+26/12/13 19:59:38 INFO StandaloneSchedulerBackend: Granted executor ID app-20261213195938-0008/1 on hostPort 192.168.56.11:38227 with 1 core(s), 512.0 MiB RAM
+26/12/13 19:59:38 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34085.
+26/12/13 19:59:38 INFO NettyBlockTransferService: Server created on master:34085
+26/12/13 19:59:38 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/13 19:59:38 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, master, 34085, None)
+26/12/13 19:59:38 INFO BlockManagerMasterEndpoint: Registering block manager master:34085 with 127.2 MiB RAM, BlockManagerId(driver, master, 34085, None)
+26/12/13 19:59:38 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, master, 34085, None)
+26/12/13 19:59:38 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, master, 34085, None)
+26/12/13 19:59:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261213195938-0008/0 is now RUNNING
+26/12/13 19:59:38 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261213195938-0008/1 is now RUNNING
+26/12/13 19:59:38 INFO SingleEventLogFileWriter: Logging events to file:/home/master/cc531-final/runtime/cluster/eventos/app-20261213195938-0008.inprogress
+26/12/13 19:59:39 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+CREATE DATABASE IF NOT EXISTS sien
+26/12/13 19:59:43 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/13 19:59:43 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/13 19:59:49 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/13 19:59:49 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore master@192.168.56.10
+26/12/13 19:59:49 WARN ObjectStore: Failed to get database default, returning NoSuchObjectException
+26/12/13 19:59:49 WARN ObjectStore: Failed to get database sien, returning NoSuchObjectException
+26/12/13 19:59:49 WARN ObjectStore: Failed to get database sien, returning NoSuchObjectException
+26/12/13 19:59:49 WARN ObjectStore: Failed to get database global_temp, returning NoSuchObjectException
+26/12/13 19:59:49 WARN ObjectStore: Failed to get database sien, returning NoSuchObjectException
+++
+||
+++
+++
+
+CREATE TABLE sien.raw_pt USING PARQUET LOCATION 'hdfs://master:9000/user/master/cc531-final/raw-pt'
+26/12/13 19:59:53 WARN SessionState: METASTORE_FILTER_HOOK will be ignored, since hive.security.authorization.manager is set to instance of HiveAuthorizerFactory.
+26/12/13 19:59:53 WARN HiveConf: HiveConf of name hive.internal.ss.authz.settings.applied.marker does not exist
+26/12/13 19:59:53 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/13 19:59:53 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+++
+||
+++
+++
+
+CREATE OR REPLACE TEMP VIEW tipado AS
+SELECT archivo_origen, trim(Renipress) AS renipress,
+       try_cast(replace(trim(EdadMeses), ',', '.') AS decimal(12,6)) AS edad_meses,
+       try_cast(replace(trim(Peso), ',', '.') AS decimal(12,6)) AS peso,
+       try_cast(replace(trim(Talla), ',', '.') AS decimal(12,6)) AS talla,
+       upper(trim(Sexo)) AS sexo, upper(trim(Dx_TE)) AS dx_te,
+       to_json(struct(Renipress, EdadMeses, Peso, Talla, Sexo, Dx_TE)) AS valores_origen,
+       _corrupt_record
+FROM sien.raw_pt
+26/12/13 19:59:54 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+++
+||
+++
+++
+
+CREATE OR REPLACE TEMP VIEW evaluado AS
+SELECT *,
+       concat_ws('|',
+         CASE WHEN _corrupt_record IS NOT NULL THEN 'CSV_MALFORMADO' END,
+         CASE WHEN renipress IS NULL OR renipress = '' THEN 'SIN_RENIPRESS' END,
+         CASE WHEN edad_meses IS NULL OR edad_meses < 0 OR edad_meses >= 60 THEN 'EDAD_INVALIDA' END,
+         CASE WHEN peso IS NULL OR peso <= 0 THEN 'PESO_INVALIDO' END,
+         CASE WHEN talla IS NULL OR talla <= 0 THEN 'TALLA_INVALIDA' END,
+         CASE WHEN sexo IS NULL OR sexo NOT IN ('M','F') THEN 'SEXO_INVALIDO' END,
+         CASE WHEN dx_te IS NULL OR dx_te NOT IN ('NORMAL','D.CRÓNICA','D.CRONICA') THEN 'DX_INVALIDO' END
+       ) AS motivo,
+       pmod(xxhash64(renipress), 100) AS grupo
+FROM tipado
+++
+||
+++
+++
+
+CREATE TABLE sien.rechazos USING PARQUET AS
+SELECT archivo_origen, valores_origen, _corrupt_record, motivo
+FROM evaluado WHERE motivo <> ''
+++
+||
+++
+++
+
+CREATE TABLE sien.nutricion_pt USING PARQUET AS
+SELECT archivo_origen, renipress, edad_meses, peso, talla, sexo, dx_te,
+       CASE WHEN grupo < 70 THEN 'train' WHEN grupo < 85 THEN 'validation' ELSE 'test' END AS split
+FROM evaluado WHERE motivo = ''
+++
+||
+++
+++
+
+SELECT assert_true(
+  (SELECT count(*) FROM sien.raw_pt) =
+  (SELECT count(*) FROM sien.nutricion_pt) + (SELECT count(*) FROM sien.rechazos)
+)
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|assert_true((scalarsubquery() = (scalarsubquery() + scalarsubquery())), '(scalar-subquery#135 [] = (scalar-subquery#136 [] + scalar-subquery#137 []))' is not true!)|
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|NULL                                                                                                                                                                |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+SELECT motivo, count(*) AS filas FROM sien.rechazos GROUP BY motivo
++------+-----+
+|motivo|filas|
++------+-----+
++------+-----+
+
+CREATE OR REPLACE VIEW sien.ml_regresion AS
+SELECT renipress, split, edad_meses, talla, IF(sexo = 'M', 1.0D, 0.0D) AS sexo_num, peso AS label
+FROM sien.nutricion_pt
+++
+||
+++
+++
+
+CREATE OR REPLACE VIEW sien.ml_clasificacion AS
+SELECT renipress, split, edad_meses, peso, IF(sexo = 'M', 1.0D, 0.0D) AS sexo_num,
+       IF(dx_te = 'NORMAL', 0.0D, 1.0D) AS label
+FROM sien.nutricion_pt
+++
+||
+++
+++
+
+SELECT assert_true(count(*) = 0)
+FROM (SELECT renipress FROM sien.nutricion_pt GROUP BY renipress HAVING count(DISTINCT split) > 1) fuga
++--------------------------------------------------------------------------+
+|assert_true((count(1) = 0), '(count(1) = cast(0 as bigint))' is not true!)|
++--------------------------------------------------------------------------+
+|NULL                                                                      |
++--------------------------------------------------------------------------+
+
+SELECT split, label, count(*) AS filas, count(DISTINCT renipress) AS establecimientos
+FROM sien.ml_clasificacion GROUP BY split, label ORDER BY split, label
++----------+-----+------+----------------+
+|split     |label|filas |establecimientos|
++----------+-----+------+----------------+
+|test      |0.0  |183834|1269            |
+|test      |1.0  |33420 |1194            |
+|train     |0.0  |780689|5970            |
+|train     |1.0  |144816|5604            |
+|validation|0.0  |170896|1296            |
+|validation|1.0  |32770 |1231            |
++----------+-----+------+----------------+
+

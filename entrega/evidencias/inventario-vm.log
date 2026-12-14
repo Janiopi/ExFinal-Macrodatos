@@ -1,0 +1,24 @@
+master
+2026-12-13T20:15:04.715911197Z
+2
+               total        used        free      shared  buff/cache   available
+Mem:            1963         966         518           0         478         831
+Swap:           1752         229        1523
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  8.7G  618M  94% /
+worker1
+2026-12-13T20:15:05.271029411Z
+2
+               total        used        free      shared  buff/cache   available
+Mem:            1963         835         378           1         750         964
+Swap:           1752          72        1680
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  9.4G  1.8G  85% /
+worker2
+2026-12-13T20:15:06.011868493Z
+2
+               total        used        free      shared  buff/cache   available
+Mem:            1963         817         469           1         676         982
+Swap:           1752          60        1692
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  9.2G  2.0G  83% /

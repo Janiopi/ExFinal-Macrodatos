@@ -1,0 +1,203 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[spanish,english]{babel}
+\usepackage{indentfirst}
+\usepackage{anysize} % Soporte para el comando \marginsize
+%\marginsize{1.5cm}{1.5cm}{0.5cm}{1cm}
+\marginsize{2,5cm}{1,8cm}{1.5cm}{1,7cm}
+\usepackage[psamsfonts]{amssymb}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{multicol}
+\usepackage{multirow} 
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand*\contentsname{Summary}
+\renewcommand{\thepage}{}
+\theoremstyle{definition}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\setlength{\parindent}{0pt} 
+\usepackage{url} 
+\usepackage{hyperref}
+\usepackage{float}
+\newcommand{\pendiente}{\textit{[Pendiente de completar]}}
+\begin{document}
+	
+\title{Análisis de emergencias viales en el Perú mediante Hadoop MapReduce: consultas geoespaciales, agrupamiento y modelos predictivos}
+\date{}
+\maketitle
+
+\begin{center}
+	Students:\\
+	\vspace{5pt}
+	{\large Juan Sebastian Silva Rojas}\\
+	Universidad Nacional de Ingenier\'ia, Facultad de Ciencias,\\
+	e-mail: juan.silva.r@uni.pe\\
+
+    \vspace{15pt}
+	{\large Janio Adolfo Zapata Inga}\\
+	Universidad Nacional de Ingenier\'ia, Facultad de Ciencias,\\
+	e-mail: janio.zapata.i@uni.pe
+	
+\end{center}
+\vspace{5pt}
+\begin{center}
+	Curso:\\
+	\vspace{5pt}
+	{\large CC531A Análisis en Macrodatos}\\
+    	{\large Exámen Parcial}\\
+	
+
+	
+\end{center}
+\vspace{20pt}
+\begin{abstract}
+{\small
+El presente trabajo propone el uso de Hadoop MapReduce para analizar el dataset Emergencias en la Red Vial Nacional del Ministerio de Transportes y Comunicaciones, publicado en la Plataforma Nacional de Datos Abiertos. El dataset contiene información georreferenciada de emergencias viales ocurridas en el Perú, con coordenadas de latitud y longitud, fechas de ocurrencia y cierre, estado inicial y tipo de evento. El objetivo es desarrollar consultas distribuidas que permitan describir el comportamiento de las emergencias y explorar su posible predicción. Para ello, se plantean consultas con triple MapReduce orientadas a medir duraciones y porcentajes de interrupción, un algoritmo de agrupamiento geográfico para identificar concentraciones de emergencias, y modelos de perceptrón multicapa entrenados con gradiente descendente para clasificación y regresión. Los resultados se compararán entre una ejecución en clúster y una ejecución en un solo nodo, considerando tiempos de ejecución, uso de recursos y métricas de calidad de los modelos. Finalmente, los resultados se visualizarán en Power BI mediante mapas y gráficos comparativos. Se espera que el trabajo muestre la viabilidad de Hadoop MapReduce como herramienta para el análisis geoespacial y predictivo de emergencias viales a escala nacional.
+
+\vspace{10pt}
+\textbf{Keywords:}  Hadoop, MapReduce, emergencias viales, análisis geoespacial, agrupamiento, perceptrón multicapa, Power BI, COES-MTC.
+}
+\end{abstract}
+
+
+
+\pagenumbering{arabic}
+
+\newpage
+
+\tableofcontents
+
+\vspace{20pt}
+
+\vspace{10pt}
+
+\newpage
+
+\section{Introducción}
+Las emergencias en la Red Vial Nacional del Perú, como huaicos, derrumbes, erosiones de plataforma y accidentes de tránsito, afectan la transitabilidad y requieren una gestión oportuna basada en información confiable. El Ministerio de Transportes y Comunicaciones publica el dataset \cite{dataset} Emergencias en la Red Vial Nacional en la Plataforma Nacional de Datos Abiertos, con registros georreferenciados que incluyen coordenadas, fechas, estado inicial y tipo de evento. El volumen y la naturaleza de estos datos plantean la necesidad de herramientas distribuidas que permitan analizarlos de manera eficiente. En este contexto, el presente trabajo propone el uso de Hadoop MapReduce para desarrollar un conjunto de consultas que describan el comportamiento de las emergencias y exploren su posible predicción. Se plantean dos consultas con triple MapReduce para medir duraciones promedio y porcentajes de interrupción, un algoritmo de agrupamiento geográfico para identificar concentraciones de emergencias, y dos modelos de perceptrón multicapa con gradiente descendente para clasificación y regresión. Los resultados se compararán entre una ejecución en clúster y una ejecución en un solo nodo, considerando tiempos, uso de recursos y métricas de calidad, y se visualizarán en Power BI mediante mapas y gráficos comparativos. Con ello, se busca mostrar la viabilidad de Hadoop MapReduce como herramienta para el análisis geoespacial y predictivo de emergencias viales a escala nacional.
+
+
+
+
+\input{implementacion}
+
+\section{Marco Teórico}
+\subsection{ Hadoop y el paradigma MapReduce}
+Apache Hadoop es un framework de código abierto diseñado para el almacenamiento y procesamiento distribuido de grandes volúmenes de datos sobre clústeres de hardware asequible. Su núcleo se basa en el paradigma de programación MapReduce, introducido por Google, que permite procesar datos en paralelo mediante dos fases principales: Map, que transforma los datos de entrada en pares clave-valor, y Reduce, que agrega y resume los resultados intermedios. Este modelo está diseñado para ser tolerante a fallos, escalable y capaz de operar en entornos donde los nodos pueden fallar sin afectar el trabajo global. \cite{uno}
+
+\subsection{Ecosistema Hadoop: HDFS y YARN}
+La arquitectura de Hadoop se compone de dos módulos fundamentales. El Hadoop Distributed File System (HDFS) es el sistema de almacenamiento que divide los datos en bloques y los replica en múltiples nodos para garantizar la tolerancia a fallos y la disponibilidad. Por otro lado, YARN (Yet Another Resource Negotiator) actúa como el gestor de recursos del clúster, encargado de asignar dinámicamente los recursos computacionales (CPU, memoria) a las distintas aplicaciones y de coordinar la ejecución de las tareas distribuidas. Juntos, HDFS y YARN permiten que MapReduce opere de manera eficiente sobre grandes clústeres.\cite{dos}
+
+\subsection{Algoritmo de agrupamiento DBSCAN}
+DBSCAN (Density-Based Spatial Clustering of Applications with Noise) es un algoritmo de agrupamiento basado en densidad, propuesto por Ester, Kriegel, Sander y Xu en 1996. A diferencia de otros métodos como K-means, DBSCAN no requiere especificar el número de grupos de antemano; en su lugar, descubre grupos de forma arbitraria basándose en la densidad de puntos en el espacio, y es capaz de identificar y aislar el ruido (puntos aislados) de manera robusta. Esta característica lo hace especialmente adecuado para datos geoespaciales, donde las concentraciones de eventos pueden tener formas irregulares y no se conocen a priori. \cite{tres}
+
+\subsection{Perceptrón multicapa}
+Una red neuronal artificial (RNA) es un modelo de aprendizaje automático inspirado en la estructura y función de la red interconectada de neuronas del cerebro humano. Consiste en nodos interconectados llamados neuronas artificiales, organizados en capas. La información fluye por la red, y cada neurona procesa las señales de entrada y produce una señal de salida que influye en otras neuronas de la red.\\
+
+Un perceptrón multicapa (MLP) es un tipo de red neuronal artificial formada por varias capas de neuronas. Las neuronas del MLP suelen utilizar funciones de activación no lineales, lo que permite a la red aprender patrones complejos en los datos. Los MLP son importantes en el aprendizaje automático porque pueden aprender relaciones no lineales en los datos, lo que los convierte en potentes modelos para tareas como la clasificación, la regresión y el reconocimiento de patrones. En este tutorial, profundizaremos en los fundamentos de la MLP y comprenderemos su funcionamiento interno.\cite{cuatro}
+
+
+\subsection{Descenso del gradiente}
+El descenso del gradiente es un algoritmo de optimización  que se utiliza comúnmente para entrenar modelos de aprendizaje automático y redes neuronales. Entrena modelos de aprendizaje automático minimizando los errores entre los resultados previstos y los reales.
+
+Los datos de entrenamiento ayudan a estos modelos a aprender con el tiempo, y la función de costo dentro del descenso del gradiente actúa específicamente como un barómetro, midiendo su precisión con cada iteración de actualizaciones de parámetros. Hasta que la función sea cercana o igual a cero, el modelo continuará ajustando sus parámetros para producir el menor error posible. Una vez que los modelos de aprendizaje automático se optimizan respecto de la precisión, pueden ser herramientas poderosas para aplicaciones de inteligencia artificial e informática.\cite{cinco}
+
+\subsection{Dominio de aplicación: emergencias viales y datos abiertos en el Perú}
+El Ministerio de Transportes y Comunicaciones (MTC) del Perú publica, a través de la Plataforma Nacional de Datos Abiertos, el dataset "Emergencias en la Red Vial Nacional". Este conjunto de datos proporciona información georreferenciada (en coordenadas decimales) sobre eventos que interrumpen o restringen la transitabilidad en las vías nacionales, e incluye variables como el tipo de peligro, la ruta, el tramo, el estado de la transitabilidad y la ubicación político-administrativa. El análisis de estos datos con herramientas de Big Data permite identificar patrones espaciales y temporales, así como construir modelos predictivos que apoyen la gestión y la toma de decisiones en la atención de emergencias viales.\cite{uno}
+
+
+\input{dataset_antecedentes}
+
+\section{Metodología}
+La metodología del trabajo se organiza en una secuencia de pasos que van desde la preparación del entorno hasta la visualización y comparación de resultados.
+
+\subsection{Preparación del entorno distribuido}
+
+Se configuraron tres máquinas virtuales con Ubuntu, una como nodo maestro y dos como trabajadores, conectadas mediante una red solo anfitrión. Se instaló Hadoop en modo multinodo, se configuraron HDFS y YARN y se verificaron los dos DataNodes y dos NodeManagers activos. Los pasos y sus capturas se presentan en la sección~\ref{sec:implementacion}.
+
+\subsection{Obtención y preparación del dataset}
+
+Se descarga el dataset \textit{Emergencias en la Red Vial Nacional} desde la Plataforma Nacional de Datos Abiertos y se verifica que no haya sido utilizado por otro grupo. Se revisa su estructura, se valida la codificación y el separador, y se cargan los datos en HDFS para que estén disponibles en el clúster. Se identifican los campos relevantes: coordenadas, fechas, estado inicial, tipo de evento, departamento y vía.
+
+\subsection{Implementación de las consultas}
+
+Se desarrollan las cinco consultas en Java MapReduce nativo, sin bibliotecas externas de aprendizaje automático ni procesamiento distribuido adicional:
+
+\begin{itemize}
+    \item \textbf{Duración por departamento:} tres jobs encadenados que calculan los días entre ocurrencia y cierre, agregan por departamento y obtienen el promedio.
+    \item \textbf{Porcentaje de interrupción por vía:} tres jobs encadenados que cuentan casos totales e interrumpidos por vía, consolidan y calculan el porcentaje.
+    \item \textbf{Agrupamiento geográfico DBSCAN:} jobs que replican puntos en celdas espaciales, calculan vecinos con distancia Haversine, identifican puntos núcleo, propagan grupos y asignan etiquetas; además, jobs que calculan el índice Davies-Bouldin.
+    \item \textbf{MLP de clasificación:} jobs iterativos, uno por época, donde los mappers calculan gradientes y el reducer actualiza los pesos con gradiente descendente.
+    \item \textbf{MLP de regresión:} misma estructura que el clasificador, pero con salida lineal y métricas de regresión.
+\end{itemize}
+
+Cada consulta se empaqueta en un JAR independiente para facilitar su ejecución y comparación.
+
+\subsection{Ejecución en clúster y en nodo único}
+
+Se ejecutarán las mismas consultas, con los mismos parámetros y el mismo dataset, en dos entornos: el clúster multinodo y una máquina con un solo nodo. Se realizarán repeticiones por consulta para reducir la variabilidad y se conservarán las salidas de cada ejecución.
+
+\subsection{Medición de tiempos y recursos}
+
+Se registrarán los tiempos de ejecución de cada consulta en ambos entornos, así como el uso de CPU y memoria del nodo que envía los trabajos y de los nodos trabajadores. Con estos datos se calculará el \textit{speedup} y se construirá una tabla comparativa que incluye tiempos, uso promedio de recursos y la explicación de las diferencias observadas.
+
+\subsection{Evaluación de la calidad de los modelos}
+
+Se extraerán las métricas de cada consulta: índice Davies-Bouldin para el agrupamiento; accuracy, precisión, recall y F1 para la clasificación; MAE y RMSE para la regresión. Estas métricas se compararán entre el clúster y el nodo único para verificar que la distribución no degrade la calidad de los resultados.
+
+\subsection{Visualización en Power BI}
+
+Se exportarán las salidas del agrupamiento y de las consultas de duración e interrupción a archivos CSV, y se importarán en Power BI. Se construirá al menos un mapa con latitud y longitud, usando el identificador de grupo como leyenda, y gráficos de barras comparativos con los promedios y porcentajes obtenidos.
+
+\subsection{Documentación y presentación}
+
+Se elabora el informe con las secciones de implementación, descripción de cada consulta, entradas y salidas, resultados, tablas comparativas y capturas de pantalla de la configuración y de la ejecución. Se prepara una presentación breve que muestre la ejecución en clúster y en nodo único, los resultados principales y las conclusiones.
+
+
+\input{resultados}
+
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+A partir de los resultados obtenidos en las cinco consultas implementadas sobre el dataset de emergencias viales del MTC, se presentan las siguientes conclusiones:
+
+\begin{enumerate}
+    \item \textbf{Hallazgos de las consultas descriptivas y del agrupamiento:} 
+    El análisis descriptivo reveló que la duración de las emergencias varía significativamente por región. Tumbes presenta la media más alta (56,80 días), aunque su resultado es sensible por basarse en solo 5 casos; en contraste, Piura muestra un promedio alto (25,92 días) pero respaldado por un volumen representativo de 118 casos. Por otro lado, el análisis de interrupción inicial identificó que vías como PE-5NB (100\%), PE-3S (66,67\%) y PE-1SI (62,86\%) son las más críticas, ya que sus emergencias suelen bloquear el tránsito de inmediato. Finalmente, el algoritmo DBSCAN logró identificar 64 grupos geográficos y aislar 137 puntos de ruido (10,1\%), destacando ``puntos calientes'' claros como el Grupo 13 en Piura (101 emergencias), el Grupo 31 entre Pasco y Junín (86 emergencias) y el Grupo 9 en Cajamarca (74 emergencias). Esto demuestra la utilidad de MapReduce para transformar datos crudos en información geoespacial accionable para la gestión vial.
+
+    \item \textbf{Diferencias de rendimiento entre clúster y nodo único:} 
+    La ejecución en el clúster multinodo redujo los tiempos de ejecución en las cinco consultas en comparación con el nodo único. Se obtuvieron \textit{speedups} que oscilaron entre 1,141 (para DBSCAN) y 1,483 (para la clasificación MLP). Aunque el dataset es relativamente pequeño (1.362 filas), la paralelización compensó el costo de arranque de los múltiples trabajos MapReduce. Además, el uso de CPU fue significativamente menor por nodo en el clúster (entre 32,2\% y 43,9\%) en comparación con el entorno único (entre 68,4\% y 73,2\%), y el consumo de memoria RAM por nodo también fue más bajo (aprox. 1000 MiB por nodo en clúster frente a 1550 MiB en nodo único). Esto confirma que la distribución de la carga de trabajo libera recursos y acelera el procesamiento.
+
+    \item \textbf{Calidad de los modelos y reproducibilidad:} 
+    Los resultados de calidad fueron idénticos entre el clúster y el nodo único, demostrando que la distribución en Hadoop no altera el resultado de los algoritmos si se mantienen la semilla y la partición de datos. El índice Davies-Bouldin obtenido (0,446716) indica que los 64 grupos geográficos son compactos y están bien separados. En clasificación, el modelo mostró una capacidad predictiva limitada (F1 de 0,384181 y precisión del 28,3\%), logrando identificar varias emergencias interrumpidas (Recall del 59,6\%) pero generando un alto número de falsos positivos. En regresión, el modelo obtuvo un error absoluto medio (MAE) de 13,51 días y un RMSE de 24,37 días; el modelo tendió a subestimar las emergencias extremas (prediciendo entre 4 y 9 días para casos que en la realidad duraron hasta 139 días).
+
+    \item \textbf{Limitaciones y trabajo futuro:} 
+    El estudio presenta limitaciones importantes. Respecto al \textit{dataset}, el volumen es pequeño (1.362 registros), existe un fuerte desbalance de clases (más emergencias restringidas que interrumpidas) y un 9\% de datos carece de fecha de cierre, lo que reduce la muestra para los modelos de regresión. En cuanto a los \textit{modelos}, la codificación mediante hash de variables categóricas y el uso de un MLP básico de una sola capa oculta limitan la extracción de patrones complejos. Sobre el \textit{entorno}, las máquinas virtuales compartían el mismo equipo físico, lo que sesga las mediciones de hardware absoluto. Como trabajo futuro, se propone integrar variables climáticas y de infraestructura vial, aplicar técnicas de remuestreo para el desbalance de clases, evaluar arquitecturas de Deep Learning más profundas o algoritmos basados en árboles, y desplegar el clúster en servidores físicos independientes para evaluar el rendimiento a mayor escala.
+\end{enumerate}
+
+\section{Anexos}
+\subsection{Código fuente y archivos JAR}
+Código en repositorio de Github: \href{https://github.com/Janiopi/Parcial-Analisis-de-Macrodatos.git}{Repositorio de Github}
+
+\subsection{Dataset utilizado}
+Fuente oficial: \href{https://www.datosabiertos.gob.pe/dataset/emergencias-en-la-red-vial-nacional-ministerio-de-transportes-y-comunicaciones-%E2%80%93-mtc}{Emergencias en la Red Vial Nacional (MTC)}.
+
+\vspace{20pt}
+\hrule
+\vspace{10pt}
+
+\nocite{*}
+%\bibliographystyle{apacite}
+\bibliographystyle{plainurl}
+\bibliography{Bibliog}
+\addcontentsline{toc}{chapter}{Bibliografía}
+
+%------------------------------------- References --------------------
+\end{document}

@@ -1,0 +1,174 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=21mm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,microtype,fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\newcommand{\fuenteweb}[2]{\href{#1}{#2}\par\nopagebreak{\small\url{#1}}}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\definecolor{accent}{HTML}{205C75}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{accent}{CC531-A\quad Análisis en Macrodatos}}
+\fancyhead[R]{\small SIEN-HIS 2026-I}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\grafico}[1]{\IfFileExists{graficos/#1.png}{\includegraphics[width=\linewidth]{graficos/#1.png}}{}}
+\begin{document}
+\begin{center}
+{\color{accent}\large Universidad Nacional de Ingeniería}\par
+{\LARGE\bfseries Estado nutricional infantil con Spark SQL y HDFS}\par
+Examen final CC531-A \quad SIEN-HIS 2026-I
+\end{center}
+
+\section{Implementación}
+En ambos perfiles, \texttt{master} ejecutó el driver. También usamos esa VM para la prueba de un solo nodo. Queda a criterio del docente si esta configuración cumple el requisito de usar la VM de PC4. Los tiempos incluyen el acceso a los datos en el almacenamiento de cada perfil.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+VM & Red solo anfitrión & Servicios principales \\
+\midrule
+\texttt{master} & 192.168.56.10 & NameNode, Spark Master y driver \\
+\texttt{worker1} & 192.168.56.11 & DataNode y Spark Worker \\
+\texttt{worker2} & 192.168.56.12 & DataNode y Spark Worker \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Usamos la red de VirtualBox y los servicios HDFS que ya estaban configurados en el laboratorio. Spark 3.5.8 sobre Java 11 abrió \texttt{spark://master:7077}, con dos ejecutores de un núcleo y 512 MiB cada uno. El perfil local empleó \texttt{local[2]} y el mismo límite de 512 MiB para el driver. Los dos perfiles fijaron ocho particiones, semilla 531 y caché \texttt{MEMORY\_AND\_DISK} durante el cálculo.
+
+\begin{center}
+\includegraphics[width=.86\linewidth]{graficos/arquitectura.pdf}
+\end{center}
+
+\subsection{Configuración documentada}
+Los Spark Workers de la corrida final usaron la red documentada en el informe parcial.
+\begin{center}
+\includegraphics[height=31mm,width=.31\linewidth,keepaspectratio]{evidencias/configuracion/03-red-host-only.png}\hfill
+\includegraphics[height=31mm,width=.31\linewidth,keepaspectratio]{evidencias/configuracion/05-resolucion-hosts.png}\hfill
+\includegraphics[height=31mm,width=.31\linewidth,keepaspectratio]{evidencias/configuracion/19-datanodes-vivos.png}
+\end{center}
+\small Red solo anfitrión\hfill Resolución de nombres\hfill DataNodes del laboratorio\normalsize
+\begin{center}
+\includegraphics[width=.55\linewidth,height=26mm,keepaspectratio]{evidencias/configuracion/spark-master-previo.png}
+\end{center}
+\small Spark Master y registro inicial de los dos workers.\normalsize
+
+\clearpage
+\section{Fuente, extracción y ELT}
+El lote \emph{BD SIEN-HIS Niños menores de 5 años Primer semestre 2026} pertenece al INS/CENAN. Cada observación corresponde a una atención registrada con mediciones antropométricas. Usamos los 29 CSV de \texttt{Pt/}. La ficha se consultó el 13 de diciembre de 2026 y el período informado es 2026-I. La fecha de publicación del recurso específico queda por confirmar. El informe gerencial del INS, publicado el 30 de setiembre de 2026, analiza el mismo período y describe la selección de la atención más reciente por niño en el establecimiento. El informe de 2024 aporta un antecedente de la serie.
+
+\begin{center}
+\includegraphics[width=\linewidth]{graficos/elt.pdf}
+\end{center}
+
+\subsection{Extracción automatizada desde la PNDA}
+Desde \texttt{master}, el cliente HTTP recibió 418 tanto al consultar la ficha como al solicitar el ZIP directo. Para descargar el recurso, usamos Chrome con Playwright en el anfitrión. El script local abre la ficha, identifica el enlace del lote 2026-I y descarga el ZIP. El portal respondió HTTP 200 y el SHA-256 coincidió con el lote auditado. La validación local confirmó 29 CSV de \texttt{Pt/} y 1\,346\,425 filas.
+
+El comando del anfitrión valida el SHA-256, envía el ZIP por SCP y ejecuta la ingesta en \texttt{master}. Allí se vuelve a cotejar el hash y se comprueba el CRC antes de extraer los CSV. Spark genera el Parquet crudo en un prefijo nuevo de HDFS. La corrida completa con el ZIP recién descargado queda pendiente porque la conexión SSH a \texttt{master} agotó el tiempo de espera. El Parquet que se describe a continuación corresponde a la corrida anterior con el ZIP de respaldo.
+
+Spark leyó los CSV UTF-8 desde HDFS, conservó \texttt{archivo\_origen} y publicó \texttt{raw-pt} en Parquet. El ELT SQL registró \texttt{sien.raw\_pt}, convirtió edad, peso y talla a decimales, conservó Renipress como texto y registró las condiciones de rechazo. De 1\,346\,425 filas crudas se aceptaron 1\,346\,425 y se registraron cero rechazos. HDFS reportó 35,1 MiB para el Parquet crudo y 7\,909\,055 bytes para la tabla de modelos antes de copiarla.
+
+\subsection{Modelo lógico y persistencia}
+\texttt{sien.raw\_pt} conserva las columnas de origen.\par
+\texttt{sien.rechazos} guarda archivo, valores y motivo.\par
+\texttt{sien.nutricion\_pt} contiene las columnas tipadas y el split, y alimenta \texttt{ml\_regresion} y \texttt{ml\_clasificacion}. \texttt{enableHiveSupport()} vincula Spark SQL con el Hive Metastore embebido. Cada perfil guarda metadatos en su propio Derby. El warehouse del clúster está en HDFS y el local referencia una copia Parquet en disco.
+
+Los conteos y las huellas de las dos vistas coincidieron al reabrir los catálogos. Ningún código Renipress apareció en más de una partición del conjunto de datos. La división aplica \texttt{pmod(xxhash64(renipress), 100)} con cortes 70 y 85. Puede haber atenciones del mismo niño en establecimientos distintos.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+División & Filas & Normal & D. crónica \\
+\midrule
+Train & 925\,505 & 780\,689 & 144\,816 \\
+Validación & 203\,666 & 170\,896 & 32\,770 \\
+Test & 217\,254 & 183\,834 & 33\,420 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\begin{center}
+\includegraphics[width=.88\linewidth,height=40mm,keepaspectratio]{evidencias/configuracion/division-renipress.png}\par
+\small Conteos por división y consulta SQL que devuelve cero establecimientos presentes en más de una división.
+\end{center}
+\clearpage
+\section{Consultas de Spark en Scala}
+\subsection{Q1. ¿Qué peso estima un MLP con edad, talla y sexo?}
+\texttt{sien.ml\_regresion} entrega edad decimal en meses, talla en cm, sexo binario y peso en kg. En \texttt{Modelos.regress}, una capa oculta de ocho unidades \texttt{tanh} y una salida lineal se entrenan con gradientes agregados por partición. Registramos el MSE de entrenamiento en kg² en cada época. Para predecir en el conjunto de prueba, usamos el modelo de la época con el menor MSE de validación. La salida JSONL conserva peso observado y estimado en kg. El código de referencia está en \texttt{src/Modelos.scala}.
+
+\begin{center}\begin{minipage}{.91\linewidth}\grafico{Q1}\par\centering\small Las curvas coinciden a la precisión visible.\end{minipage}\end{center}
+
+\subsection{Q2. ¿Qué peso estima un SVR lineal con las mismas entradas?}
+\texttt{Modelos.gradient} agrega subgradientes de la pérdida $\max(0,|y-\hat y|-\varepsilon)$ con $\varepsilon=0{,}3$ kg y añade $\lambda\lVert w\rVert^2/2$, con $\lambda=0{,}01$. La primera fila muestra el objetivo de entrenamiento por iteración y la segunda muestra el MSE de validación en kg². El ajuste con menor MSE de validación produce las predicciones de test en kg.
+
+\begin{center}\begin{minipage}{.91\linewidth}\grafico{Q2}\par\centering\small Las curvas coinciden a la precisión visible.\end{minipage}\end{center}
+
+\clearpage
+\subsection{Q3. ¿Qué registros clasifica Random Forest como desnutrición crónica?}
+\texttt{sien.ml\_clasificacion} entrega edad en meses, peso en kg, sexo binario y la etiqueta derivada de \texttt{Dx\_TE}. Excluimos la talla y el puntaje talla-edad de las variables de entrada. \texttt{Modelos.forest} usa \texttt{RandomForestClassifier} con profundidad cinco. Cada punto corresponde a un ajuste separado y el menor error de validación fija el número de árboles. JSONL guarda clase observada y predicha.
+
+\begin{center}\begin{minipage}{.91\linewidth}\grafico{Q3}\par\centering\small Los valores registrados coinciden exactamente.\end{minipage}\end{center}
+
+\subsection{Q4. ¿Qué registros clasifica KNN como desnutrición crónica?}
+\texttt{Modelos.knn} toma 1\,024 filas de train mediante un orden fijo por hash y las distribuye a los ejecutores. Estandariza edad, peso y sexo usando estadísticas de train. La predicción usa voto de los vecinos euclídeos y la curva representa error de validación para cada $k$. Si varios valores de $k$ alcanzan el mismo error mínimo, usamos el menor para predecir en el conjunto de prueba.
+
+\begin{center}\begin{minipage}{.91\linewidth}\grafico{Q4}\par\centering\small Los valores registrados coinciden exactamente.\end{minipage}\end{center}
+
+\clearpage
+\section{Resultados y rendimiento}
+Para la regresión usamos como referencia el peso medio del conjunto de entrenamiento. Para la clasificación, la referencia siempre predice la clase más frecuente de ese conjunto, normal. Las selecciones y métricas de los cuatro modelos coincidieron entre perfiles dentro de la tolerancia numérica de la auditoría. Precisión, recall y F1 corresponden a la clase D. crónica. Las muestras JSONL y las predicciones completas contienen edad, la medida correspondiente a la vista, sexo, etiqueta y predicción.
+
+
+\begin{center}
+\grafico{tiempos-fases}\par
+\small Medianas de las tres repeticiones medidas por consulta y perfil.
+\end{center}
+\InputIfFileExists{resultados-informe.tex}{}{\emph{Las tablas se generan a partir de los JSONL de las corridas verificadas.}}
+
+Por cada modelo y perfil hicimos un calentamiento y medimos tres repeticiones. Cada aplicación usó su propia caché de Spark. Las VMs mantuvieron su política habitual de caché del sistema operativo. Usamos un reloj monotónico para medir la preparación, el ajuste con validación y la evaluación en el conjunto de prueba. La descarga, el arranque de Spark y la exportación de predicciones se excluyeron del tiempo de pared. El speedup es $\operatorname{mediana}(T_{\mathrm{local}})/\operatorname{mediana}(T_{\mathrm{cluster}})$. Las mediciones de recursos abarcan la aplicación. La memoria usada se calcula como \texttt{MemTotal - MemAvailable} y la CPU se promedia por vCPU a intervalos de un segundo. Los milisegundos de ejecutores suman tiempos de tareas exitosas y pueden superponerse.
+
+\clearpage
+\section{Evidencias de ejecución}
+\begin{minipage}[t]{.49\linewidth}\grafico{monitor-cpu-q3}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\grafico{monitor-ram-q3}\end{minipage}
+
+\par
+\begin{minipage}[t]{.49\linewidth}\grafico{monitor-cpu-q3-local}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\grafico{monitor-ram-q3-local}\end{minipage}
+
+\newcommand{\htop}[1]{\IfFileExists{evidencias/monitores/#1.png}{\includegraphics[width=\linewidth]{evidencias/monitores/#1.png}}{}}
+\begin{minipage}[t]{.49\linewidth}\htop{cluster-master}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\htop{cluster-worker1}\end{minipage}\par
+\begin{minipage}[t]{.49\linewidth}\htop{cluster-worker2}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\htop{local-master}\end{minipage}
+
+Los anexos incluyen las huellas SQL de ambos perfiles, el manifiesto del ZIP, los logs del catálogo, el listado HDFS y los eventos de Spark. La demo ejecuta la misma consulta desde \texttt{sien} en ambos perfiles y permite contrastar los ejecutores con los registros de la corrida completa.
+
+
+\clearpage
+\section{Anexo de pruebas de carga y ejecución}
+\begin{center}
+\includegraphics[width=.90\linewidth]{evidencias/configuracion/prueba-carga-parquet.png}\par
+\small Prueba previa de carga en Parquet. La consulta SQL devuelve 1\,346\,425 filas de 29 archivos.
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{evidencias/configuracion/prueba-ejecutores.png}\par
+\small Prueba previa en Spark Shell. Los ejecutores de los dos workers completaron 7 y 10 tareas.
+\end{center}
+\clearpage
+\section{Referencias}
+\begin{itemize}
+\item INS/CENAN. \fuenteweb{https://www.datosabiertos.gob.pe/node/27560/revisions}{BD SIEN-HIS Niños menores de 5 años, primer semestre 2026. Plataforma Nacional de Datos Abiertos. El portal respondió HTTP 418 al consultar la ficha.}
+\item INS/CENAN. \fuenteweb{https://www.gob.pe/institucion/ins/informes-publicaciones/8663171-informe-gerencial-sien-his-ninos-primer-semestre-2026}{Informe gerencial SIEN-HIS Niños, primer semestre 2026. Publicado el 30 de setiembre de 2026.}
+\item INS/CENAN. \fuenteweb{https://cdn.www.gob.pe/uploads/document/file/7025536/6049896-informe-gerencial-sien-his-ninos-primer-semestre-2024-base-datos-his.pdf}{Informe gerencial SIEN-HIS Niños, primer semestre 2024.}
+\item Apache Spark. \fuenteweb{https://spark.apache.org/docs/3.5.8/sql-data-sources-hive-tables.html}{Spark SQL, Hive Tables, versión 3.5.8.}
+\end{itemize}
+\end{document}

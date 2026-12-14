@@ -1,0 +1,22 @@
+digraph elt {
+ graph [rankdir=LR, bgcolor=white];
+ node [shape=box, style="rounded,filled", color="#4c637a", fillcolor="#e9f2fa", fontname="DejaVu Sans"];
+ edge [fontname="DejaVu Sans", color="#44596b", fontsize=9];
+ directo [label="master: HTTP 418", color="#aa3333"];
+ navegador [label="Anfitrión\nChrome + Playwright\nHTTP 200"];
+ copia [label="master\nSCP, cotejo SHA-256 y CRC"];
+ ficha [label="PNDA\nFicha y recurso"];
+ zip [label="ZIP 2026-I\nSHA-256"];
+ pt [label="Pt/\n29 CSV"];
+ raw [label="sien.raw_pt\nParquet HDFS", shape=cylinder];
+ transform [label="Spark SQL\nTipos, validación\ny split por Renipress"];
+ good [label="sien.nutricion_pt\nParquet", shape=cylinder];
+ bad [label="sien.rechazos\nParquet", shape=cylinder];
+ reg [label="ml_regresion\nQ1 y Q2"];
+ cls [label="ml_clasificacion\nQ3 y Q4"];
+ ficha -> directo [style=dashed, color="#aa3333"];
+ ficha -> navegador -> zip -> copia -> pt -> raw -> transform;
+ transform -> good [label="aceptado"];
+ transform -> bad [label="motivo"];
+ good -> {reg cls};
+}

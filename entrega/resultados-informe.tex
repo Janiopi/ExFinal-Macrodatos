@@ -1,0 +1,126 @@
+\paragraph{Regresión en test}
+\begin{center}
+\begin{tabular}{llrrrrr}
+\toprule
+Consulta & Perfil & RMSE & MSE & MAE & $R^2$ & RMSE base \\
+\midrule
+Q1 & Clúster & 1{,}609 & 2{,}588 & 1{,}196 & 0{,}842 & 4{,}044 \\
+Q1 & Local & 1{,}609 & 2{,}588 & 1{,}196 & 0{,}842 & 4{,}044 \\
+Q2 & Clúster & 1{,}434 & 2{,}055 & 1{,}029 & 0{,}874 & 4{,}044 \\
+Q2 & Local & 1{,}434 & 2{,}055 & 1{,}029 & 0{,}874 & 4{,}044 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Clasificación en test}
+\begin{center}
+\begin{tabular}{llrrrrr}
+\toprule
+Consulta & Perfil & Accuracy & Precisión & Recall & F1 & Acc. base \\
+\midrule
+Q3 & Clúster & 0{,}852 & 0{,}721 & 0{,}058 & 0{,}108 & 0{,}846 \\
+Q3 & Local & 0{,}852 & 0{,}721 & 0{,}058 & 0{,}108 & 0{,}846 \\
+Q4 & Clúster & 0{,}858 & 0{,}625 & 0{,}196 & 0{,}298 & 0{,}846 \\
+Q4 & Local & 0{,}858 & 0{,}625 & 0{,}196 & 0{,}298 & 0{,}846 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Matriz de confusión, primera repetición medida}
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+Consulta & Perfil & VP & FP & FN & VN \\
+\midrule
+Q3 & Clúster & 1944 & 753 & 31476 & 183081 \\
+Q3 & Local & 1944 & 753 & 31476 & 183081 \\
+Q4 & Clúster & 6550 & 3933 & 26870 & 179901 \\
+Q4 & Local & 6550 & 3933 & 26870 & 179901 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Tiempo de pared y speedup}
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Consulta & Rep. clúster/local & Clúster (s) & Local (s) & Speedup \\
+\midrule
+Q1 & 3/3 & 44{,}39 & 35{,}48 & 0{,}80 \\
+Q2 & 3/3 & 39{,}58 & 29{,}38 & 0{,}74 \\
+Q3 & 3/3 & 77{,}58 & 75{,}14 & 0{,}97 \\
+Q4 & 3/3 & 33{,}14 & 25{,}18 & 0{,}76 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+El perfil local obtuvo un menor tiempo en Q1, Q2, Q3, Q4.
+
+Ambos regresores redujeron el RMSE frente a la media de train en clúster. Q2 obtuvo la mayor reducción, 2{,}611 kg.
+
+Q3 detectó 1944 de 33420 casos positivos en test en la primera repetición de clúster.
+
+Q4 detectó 6550 de 33420 casos positivos en test en la primera repetición de clúster.
+
+En Q3, la preparación incluye la lectura y la carga en caché. El ajuste abarca el entrenamiento y la validación de los bosques candidatos.
+
+\enlargethispage{17mm}
+\paragraph{Fases de Q3, mediana de las repeticiones medidas}
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Consulta & Perfil & Preparación (s) & Ajuste (s) & Evaluación (s) \\
+\midrule
+Q3 & Clúster & 23{,}75 & 51{,}78 & 1{,}94 \\
+Q3 & Local & 20{,}20 & 53{,}22 & 1{,}72 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Tareas exitosas por ejecutor, mediana de las repeticiones}
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Consulta & Perfil / host & Tareas & Tiempo (ms) & CPU (ms) \\
+\midrule
+Q1 & Clúster / 192.168.56.11 & 238 & 19093 & 14006{,}0 \\
+Q1 & Clúster / 192.168.56.12 & 240 & 19482 & 13828{,}7 \\
+Q1 & Local / master & 478 & 37842 & 17935{,}7 \\
+Q2 & Clúster / 192.168.56.11 & 238 & 14340 & 10046{,}9 \\
+Q2 & Clúster / 192.168.56.12 & 240 & 14467 & 9888{,}5 \\
+Q2 & Local / master & 478 & 25472 & 11972{,}5 \\
+Q3 & Clúster / 192.168.56.11 & 297 & 42028 & 35057{,}7 \\
+Q3 & Clúster / 192.168.56.12 & 293 & 43243 & 35898{,}7 \\
+Q3 & Local / master & 590 & 104400 & 68402{,}2 \\
+Q4 & Clúster / 192.168.56.11 & 56 & 15204 & 11260{,}0 \\
+Q4 & Clúster / 192.168.56.12 & 53 & 14539 & 10940{,}4 \\
+Q4 & Local / master & 109 & 25753 & 12636{,}9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{CPU y memoria por VM, mediana de los promedios}
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Consulta & Perfil / VM & vCPU 0 (\%) & vCPU 1 (\%) & RAM (MiB) \\
+\midrule
+Q1 & Clúster / master & 60{,}5 & 63{,}3 & 1079{,}8 \\
+Q1 & Clúster / worker1 & 57{,}4 & 57{,}4 & 955{,}9 \\
+Q1 & Clúster / worker2 & 58{,}3 & 59{,}0 & 941{,}6 \\
+Q1 & Local / master & 94{,}6 & 95{,}3 & 1155{,}9 \\
+Q2 & Clúster / master & 64{,}3 & 66{,}2 & 1063{,}1 \\
+Q2 & Clúster / worker1 & 54{,}9 & 55{,}8 & 944{,}2 \\
+Q2 & Clúster / worker2 & 57{,}1 & 56{,}6 & 926{,}2 \\
+Q2 & Local / master & 93{,}2 & 94{,}1 & 1124{,}4 \\
+Q3 & Clúster / master & 48{,}4 & 50{,}7 & 1147{,}9 \\
+Q3 & Clúster / worker1 & 50{,}1 & 53{,}9 & 1125{,}7 \\
+Q3 & Clúster / worker2 & 52{,}6 & 51{,}6 & 1109{,}1 \\
+Q3 & Local / master & 94{,}8 & 94{,}7 & 1399{,}5 \\
+Q4 & Clúster / master & 58{,}7 & 60{,}8 & 1069{,}5 \\
+Q4 & Clúster / worker1 & 49{,}9 & 50{,}0 & 944{,}7 \\
+Q4 & Clúster / worker2 & 51{,}3 & 51{,}5 & 935{,}7 \\
+Q4 & Local / master & 93{,}1 & 93{,}4 & 1105{,}8 \\
+\bottomrule
+\end{tabular}
+\end{center}

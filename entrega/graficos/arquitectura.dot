@@ -1,0 +1,19 @@
+digraph arquitectura {
+ graph [rankdir=TB, bgcolor=white, fontname="DejaVu Sans", labeljust=l];
+ node [shape=box, style="rounded,filled", color="#4c637a", fillcolor="#e9f2fa", fontname="DejaVu Sans"];
+ edge [fontname="DejaVu Sans", color="#44596b"];
+ subgraph cluster_cluster {
+   label="Spark Standalone + HDFS"; color="#417b9b";
+   master [label="master · driver / Spark Master\nNameNode / Hive + Derby"];
+   w1 [label="worker1\nSpark Worker / DataNode"];
+   w2 [label="worker2\nSpark Worker / DataNode"];
+   master -> {w1 w2} [label="planificación"];
+   {rank=same; w1 w2};
+ }
+ subgraph cluster_local {
+   label="VM master reutilizada · local[2]"; color="#417b9b";
+   local [label="Dos hilos Spark / Hive + Derby independiente"];
+   disk [label="Disco local\nParquet de nutricion_pt", shape=cylinder];
+   local -> disk [label="lectura"];
+ }
+}

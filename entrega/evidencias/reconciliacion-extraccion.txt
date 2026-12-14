@@ -1,0 +1,1 @@
+29 archivos cotejados entre ZIP y Parquet; 1,346,425 filas; diferencia 0.

@@ -1,0 +1,163 @@
+\section{Implementación del entorno Hadoop}
+\label{sec:implementacion}
+Esta sección documenta la instalación en máquinas virtuales solicitada por la rúbrica. Las capturas muestran la topología, la comunicación entre las tres VM, los servicios de HDFS y YARN y la preparación de los datos. Para la comparación de rendimiento se configuró también un perfil de un solo nodo en \texttt{master}.
+
+\subsection{Máquinas virtuales y conectividad}
+Se crearon tres máquinas Ubuntu Server 22.04 en Oracle VirtualBox. \texttt{master} coordina HDFS mediante NameNode y YARN mediante ResourceManager; \texttt{worker1} y \texttt{worker2} almacenan bloques y ejecutan tareas mediante DataNode y NodeManager. La figura~\ref{fig:vm} muestra las VM y el sistema operativo observado en el maestro.
+
+\begin{table}[htbp]
+\centering
+\caption{Topología del clúster multinodo.}
+\label{tab:topologia}
+\begin{tabular}{lll}
+\hline
+VM y usuario & IP de trabajo & Servicios principales \\
+\hline
+\texttt{master} & \texttt{192.168.56.10} & NameNode, ResourceManager \\
+\texttt{worker1} & \texttt{192.168.56.11} & DataNode, NodeManager \\
+\texttt{worker2} & \texttt{192.168.56.12} & DataNode, NodeManager \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[height=4.8cm,keepaspectratio]{figuras/01-virtualbox.png}\hfill
+\includegraphics[height=4.8cm,keepaspectratio]{figuras/04-ubuntu-master.png}
+\caption{Las tres VM en VirtualBox y la identificación de Ubuntu 22.04 en \texttt{master}.}
+\label{fig:vm}
+\end{figure}
+
+Cada VM tiene dos adaptadores: NAT para instalar paquetes y acceder a Internet, y un adaptador \emph{solo anfitrión} de VirtualBox (\texttt{vboxnet0}) para la comunicación por la red \texttt{192.168.56.0/24}. (figura~\ref{fig:red}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.48\linewidth]{figuras/02-red-nat.png}\hfill
+\includegraphics[width=.48\linewidth]{figuras/03-red-host-only.png}
+\caption{Adaptador 1 en NAT y adaptador 2 en la red solo anfitrión \texttt{vboxnet0}, configurados en las tres VM.}
+\label{fig:red}
+\end{figure}
+
+Se asignaron nombres de host distintos y se configuró la resolución local. \texttt{getent hosts master worker1 worker2} devuelve las direcciones de la tabla~\ref{tab:topologia}; \texttt{whoami} y \texttt{hostname} comprueban la identidad de cada VM (figura~\ref{fig:nombres}). Los nombres estables se usan en SSH y en la configuración de Hadoop.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{figuras/05-resolucion-hosts.png}\\[5pt]
+\includegraphics[width=.31\linewidth]{figuras/07-identidad-master.png}\hfill
+\includegraphics[width=.31\linewidth]{figuras/08-identidad-worker1.png}\hfill
+\includegraphics[width=.31\linewidth]{figuras/09-identidad-worker2.png}
+\caption{Resolución de nombres y verificación de usuario y nombre de host en las tres VM.}
+\label{fig:nombres}
+\end{figure}
+
+Desde \texttt{master} se preparó el acceso SSH a los trabajadores. El archivo \texttt{\textasciitilde/.ssh/config} asocia cada alias con su IP y usuario y selecciona una clave para las conexiones del clúster (figura~\ref{fig:ssh}). El acceso remoto permite que los scripts de Hadoop inicien los demonios en ambos trabajadores. La consulta posterior de procesos mediante SSH verifica también la comunicación.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.87\linewidth]{figuras/06-config-ssh.png}
+\caption{Alias, direcciones y usuarios SSH configurados desde \texttt{master}.}
+\label{fig:ssh}
+\end{figure}
+
+\subsection{Instalación y configuración multinodo}
+En las VM se instaló OpenJDK 11 y Hadoop 3.4.2 bajo \texttt{/opt/hadoop}. La captura de versiones corresponde a \texttt{worker1}; el mismo entorno se preparó en los demás nodos. En \texttt{hadoop-env.sh} se declararon \texttt{JAVA\_HOME}, \texttt{HADOOP\_HOME} y rutas de ejecución y registros para el perfil multinodo (figura~\ref{fig:instalacion}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.93\linewidth]{figuras/10-versiones-java-hadoop.png}\\[5pt]
+\includegraphics[width=.65\linewidth]{figuras/12-hadoop-env.png}
+\caption{Versiones de Java y Hadoop comprobadas en un trabajador y variables del entorno de Hadoop.}
+\label{fig:instalacion}
+\end{figure}
+
+En \texttt{/opt/hadoop/etc/hadoop} se editaron \texttt{core-site.xml}, \texttt{hdfs-site.xml}, \texttt{yarn-site.xml}, \texttt{mapred-site.xml}, \texttt{hadoop-env.sh} y \texttt{workers}. Este último contiene \texttt{worker1} y \texttt{worker2}; por ello los scripts distribuyen el arranque a ambas VM. La verificación del cliente muestra \texttt{fs.defaultFS=hdfs://master:9000} y \texttt{mapreduce.framework.name=yarn}. Las capturas registran los archivos editados y los valores comprobados, aunque no muestran el contenido completo de cada XML (figuras~\ref{fig:archivos} y~\ref{fig:valores}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Configuración principal del perfil multinodo comprobada en las capturas.}
+\label{tab:configuracion}
+\begin{tabular}{p{.23\linewidth}p{.31\linewidth}p{.36\linewidth}}
+\hline
+Archivo & Parámetro o entrada & Valor observado y función \\
+\hline
+\texttt{core-site.xml} & \texttt{fs.defaultFS} & \texttt{hdfs://master:9000}: ubicación del NameNode. \\
+\texttt{hdfs-site.xml} & Directorio NameNode y replicación & \path{/opt/hadoop/runtime/cluster/name}; factor 2 comprobado sobre un archivo. \\
+\texttt{yarn-site.xml} & ResourceManager & \texttt{master} (\texttt{192.168.56.10}); coordina los NodeManagers. \\
+\texttt{mapred-site.xml} & \texttt{mapreduce.framework.name} & \texttt{yarn}: ejecución de MapReduce en YARN. \\
+\texttt{workers} & Nodos de trabajo & \texttt{worker1}, \texttt{worker2}: destino del arranque remoto. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.47\linewidth]{figuras/11-archivo-workers.png}\hfill
+\includegraphics[width=.47\linewidth]{figuras/13-archivos-configuracion.png}
+\caption{Lista de trabajadores y archivos de configuración editados en el maestro.}
+\label{fig:archivos}
+\end{figure}
+
+Después de configurar el maestro se copiaron los archivos de \texttt{/opt/hadoop/etc/hadoop/} a ambos trabajadores con \texttt{rsync}, para mantener una configuración coherente. La salida muestra los XML y \texttt{workers} enviados a \texttt{worker1} y \texttt{worker2} (figura~\ref{fig:rsync}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.87\linewidth]{figuras/14-sincronizacion-rsync.png}
+\caption{Sincronización de la configuración desde \texttt{master} hacia los dos trabajadores.}
+\label{fig:rsync}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.46\linewidth]{figuras/15-hdfs-config.png}\hfill
+\includegraphics[width=.46\linewidth]{figuras/24-verificacion-config.png}\\[5pt]
+\includegraphics[width=.64\linewidth]{figuras/27-replicacion-hdfs.png}
+\caption{Comprobaciones de \texttt{fs.defaultFS}, de YARN y de un archivo HDFS con factor de replicación 2 en el perfil multinodo.}
+\label{fig:valores}
+\end{figure}
+
+\subsection{Arranque y comprobación de los tres nodos}
+Desde \texttt{master} se ejecutaron \texttt{start-dfs.sh} y \texttt{start-yarn.sh}; también se inició el servidor de historial de MapReduce. La salida de \texttt{jps} en el maestro muestra NameNode, SecondaryNameNode, ResourceManager y JobHistoryServer. En los trabajadores, la consulta remota de \texttt{jps} muestra DataNode y NodeManager en cada VM (figura~\ref{fig:procesos}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.46\linewidth]{figuras/17-inicio-servicios.png}\hfill
+\includegraphics[width=.46\linewidth]{figuras/16-procesos-workers.png}
+\caption{Inicio de HDFS y YARN, procesos del maestro y procesos DataNode/NodeManager en ambos trabajadores.}
+\label{fig:procesos}
+\end{figure}
+
+Se comprobó el registro de los nodos con \texttt{hdfs dfsadmin -report} y \texttt{yarn node -list}. HDFS registra dos DataNodes vivos, \texttt{worker1} y \texttt{worker2}; YARN registra dos NodeManagers en estado \texttt{RUNNING}. La figura~\ref{fig:nodos} recoge la pantalla final solicitada por la rúbrica. YARN muestra cero contenedores en ese instante: acredita disponibilidad del clúster, mientras que la evidencia de consultas ejecutándose en paralelo debe presentarse con los resultados de cada trabajo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.47\linewidth]{figuras/18-reporte-hdfs.png}\hfill
+\includegraphics[width=.47\linewidth]{figuras/20-nodos-yarn.png}\\[5pt]
+\includegraphics[height=7cm,keepaspectratio]{figuras/19-datanodes-vivos.png}
+\caption{Reporte de HDFS, dos DataNodes vivos y dos NodeManagers \texttt{RUNNING}.}
+\label{fig:nodos}
+\end{figure}
+
+\subsection{Preparación de JAR y datos de entrada}
+Los cinco JAR de las consultas y el CSV de emergencias se copiaron desde el equipo anfitrión a \texttt{master} mediante \texttt{scp}. Luego se creó el directorio de entrada en HDFS y se cargó el archivo con \texttt{hdfs dfs -put}. Las capturas de la figura~\ref{fig:datos} documentan la transferencia y la carga; \texttt{hdfs dfs -ls} confirma la existencia del directorio. Antes de ejecutar una consulta se comprueba el archivo concreto con \texttt{hdfs dfs -ls /user/master/mtc/input/}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.47\linewidth]{figuras/21-copia-jars.png}\hfill
+\includegraphics[width=.47\linewidth]{figuras/22-copia-dataset.png}\\[5pt]
+\includegraphics[width=.85\linewidth]{figuras/23-carga-hdfs.png}
+\caption{Transferencia de JAR y dataset al maestro y carga de los datos en HDFS.}
+\label{fig:datos}
+\end{figure}
+
+\subsection{Perfil de un solo nodo para la comparación}
+La VM \texttt{master} dispone además del perfil \texttt{/opt/hadoop/conf-single}. En él se ejecutan NameNode, ResourceManager, DataNode y NodeManager en la misma VM; el reporte de HDFS muestra un único DataNode vivo (figura~\ref{fig:single}). Sus datos y directorios de ejecución están separados de los del clúster. Para comparar tiempos se ejecuta el mismo JAR, entrada y parámetros en ambos perfiles, con los servicios del otro perfil detenidos. Estas capturas prueban la configuración de un nodo; las mediciones de cada consulta se presentan junto a sus resultados.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[height=7cm,keepaspectratio]{figuras/25-reporte-un-nodo.png}\hfill
+\includegraphics[width=.38\linewidth]{figuras/26-procesos-un-nodo.png}
+\caption{Perfil de un nodo: un DataNode vivo y servicios HDFS/YARN locales en \texttt{master}.}
+\label{fig:single}
+\end{figure}
+\clearpage

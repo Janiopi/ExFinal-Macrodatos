@@ -1,0 +1,25 @@
+{"fecha": "2026-12-13T19:55:40.425905+00:00", "url": "https://www.datosabiertos.gob.pe/dataset/sien-sistema-de-informaci%C3%B3n-del-estado-nutricional-de-ni%C3%B1os-y-gestantes-per%C3%BA-inscenan", "url_final": "https://www.datosabiertos.gob.pe/dataset/sien-sistema-de-informaci%C3%B3n-del-estado-nutricional-de-ni%C3%B1os-y-gestantes-per%C3%BA-inscenan", "http": 418}
+Traceback (most recent call last):
+  File "/home/master/cc531-final/scripts/ingesta.py", line 129, in <module>
+    main()
+  File "/home/master/cc531-final/scripts/ingesta.py", line 91, in main
+    url = discover(args.ficha)
+  File "/home/master/cc531-final/scripts/ingesta.py", line 72, in discover
+    candidates = [(url, title) for url, title in links(ficha) if matching(title + " " + url)]
+  File "/home/master/cc531-final/scripts/ingesta.py", line 60, in links
+    with request(url) as response:
+  File "/home/master/cc531-final/scripts/ingesta.py", line 49, in request
+    response = urlopen(url, timeout=40)
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 525, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.10/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+  File "/usr/lib/python3.10/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 418: 
