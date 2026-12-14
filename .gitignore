@@ -11,7 +11,8 @@ __pycache__/
 *.synctex.gz
 *.toc
 /entrega/informe.log
-/informe/Macrodatos_Parcial/Template.log
+/informe/Macrodatos_Parcial/
+/screenshots/
 /ingesta-automatica.log
 /ingesta-zip.log
 /catalogo-cluster.log
