@@ -1,0 +1,72 @@
+Connecting to namenode via http://master:9870/fsck?ugi=master&files=1&blocks=1&locations=1&path=%2Fuser%2Fmaster%2Fcc531-final%2Fraw-pt
+FSCK started by master (auth:SIMPLE) from /192.168.56.10 for path /user/master/cc531-final/raw-pt at Sun Dec 13 20:31:47 UTC 2026
+
+/user/master/cc531-final/raw-pt <dir>
+/user/master/cc531-final/raw-pt/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/user/master/cc531-final/raw-pt/part-00000-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 5411213 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747240_6417 len=5411213 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK], DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK]]
+
+/user/master/cc531-final/raw-pt/part-00001-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 4804825 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747239_6416 len=4804825 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK], DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK]]
+
+/user/master/cc531-final/raw-pt/part-00002-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 2750722 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747241_6418 len=2750722 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK], DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK]]
+
+/user/master/cc531-final/raw-pt/part-00003-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 4653188 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747242_6419 len=4653188 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK], DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK]]
+
+/user/master/cc531-final/raw-pt/part-00004-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 4901943 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747243_6420 len=4901943 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK], DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK]]
+
+/user/master/cc531-final/raw-pt/part-00005-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 4269868 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747244_6421 len=4269868 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK], DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK]]
+
+/user/master/cc531-final/raw-pt/part-00006-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 4260012 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747245_6422 len=4260012 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK], DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK]]
+
+/user/master/cc531-final/raw-pt/part-00007-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 4267833 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747247_6424 len=4267833 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK], DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK]]
+
+/user/master/cc531-final/raw-pt/part-00008-375a66c8-9122-4989-901b-1b60eb834d6d-c000.snappy.parquet 1513632 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-1498957510-192.168.56.10-1792353107381:blk_1073747246_6423 len=1513632 Live_repl=2  [DatanodeInfoWithStorage[192.168.56.12:9866,DS-0c75cdd9-dcbb-445b-b925-2343241ab964,DISK], DatanodeInfoWithStorage[192.168.56.11:9866,DS-24eb7be4-48eb-45f1-b482-8bc4fc6b8841,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			1
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	36833236 B
+ Total files:	10
+ Total blocks (validated):	9 (avg. block size 4092581 B)
+ Minimally replicated blocks:	9 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 13 20:31:47 UTC 2026 in 10 milliseconds
+
+
+The filesystem under path '/user/master/cc531-final/raw-pt' is HEALTHY

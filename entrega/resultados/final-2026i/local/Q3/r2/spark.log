@@ -1,0 +1,88 @@
+26/12/13 20:19:28 INFO HiveConf: Found configuration file null
+26/12/13 20:19:28 INFO SparkContext: Running Spark version 3.5.8
+26/12/13 20:19:28 INFO SparkContext: OS info Linux, 5.15.0-198-generic, amd64
+26/12/13 20:19:28 INFO SparkContext: Java version 11.0.32.1
+26/12/13 20:19:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/13 20:19:28 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/13 20:19:28 INFO ResourceUtils: ==============================================================
+26/12/13 20:19:28 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/13 20:19:28 INFO ResourceUtils: ==============================================================
+26/12/13 20:19:28 INFO SparkContext: Submitted application: SIEN Q3 local-disco-local
+26/12/13 20:19:28 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/13 20:19:28 INFO ResourceProfile: Limiting resource is cpu
+26/12/13 20:19:28 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/13 20:19:28 INFO SecurityManager: Changing view acls to: master
+26/12/13 20:19:28 INFO SecurityManager: Changing modify acls to: master
+26/12/13 20:19:28 INFO SecurityManager: Changing view acls groups to: 
+26/12/13 20:19:28 INFO SecurityManager: Changing modify acls groups to: 
+26/12/13 20:19:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: master; groups with view permissions: EMPTY; users with modify permissions: master; groups with modify permissions: EMPTY
+26/12/13 20:19:28 INFO Utils: Successfully started service 'sparkDriver' on port 42035.
+26/12/13 20:19:28 INFO SparkEnv: Registering MapOutputTracker
+26/12/13 20:19:28 INFO SparkEnv: Registering BlockManagerMaster
+26/12/13 20:19:29 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/13 20:19:29 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/13 20:19:29 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/13 20:19:29 INFO DiskBlockManager: Created local directory at /home/master/spark-tmp/blockmgr-ed675c4b-079e-4d13-8874-9115b43d4d03
+26/12/13 20:19:29 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/12/13 20:19:29 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/13 20:19:29 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/13 20:19:29 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/13 20:19:29 INFO SparkContext: Added JAR file:/home/master/cc531-final/build/sien.jar at spark://master:42035/jars/sien.jar with timestamp 1797193168258
+26/12/13 20:19:29 INFO Executor: Starting executor ID driver on host master
+26/12/13 20:19:29 INFO Executor: OS info Linux, 5.15.0-198-generic, amd64
+26/12/13 20:19:29 INFO Executor: Java version 11.0.32.1
+26/12/13 20:19:29 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/13 20:19:29 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3c9c6245 for default.
+26/12/13 20:19:29 INFO Executor: Fetching spark://master:42035/jars/sien.jar with timestamp 1797193168258
+26/12/13 20:19:29 INFO TransportClientFactory: Successfully created connection to master/192.168.56.10:42035 after 39 ms (0 ms spent in bootstraps)
+26/12/13 20:19:29 INFO Utils: Fetching spark://master:42035/jars/sien.jar to /home/master/spark-tmp/spark-2971b821-9437-4e1b-adc8-de5c687462c4/userFiles-94b6c753-f329-4c14-8343-7eb95ec92ae6/fetchFileTemp15322781022531525404.tmp
+26/12/13 20:19:29 INFO Executor: Adding file:/home/master/spark-tmp/spark-2971b821-9437-4e1b-adc8-de5c687462c4/userFiles-94b6c753-f329-4c14-8343-7eb95ec92ae6/sien.jar to class loader default
+26/12/13 20:19:29 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36857.
+26/12/13 20:19:29 INFO NettyBlockTransferService: Server created on master:36857
+26/12/13 20:19:29 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/13 20:19:29 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, master, 36857, None)
+26/12/13 20:19:29 INFO BlockManagerMasterEndpoint: Registering block manager master:36857 with 127.2 MiB RAM, BlockManagerId(driver, master, 36857, None)
+26/12/13 20:19:29 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, master, 36857, None)
+26/12/13 20:19:29 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, master, 36857, None)
+26/12/13 20:19:29 INFO SingleEventLogFileWriter: Logging events to file:/home/master/cc531-final/runtime/local/eventos/local-1797193169434.inprogress
+26/12/13 20:19:31 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/13 20:19:31 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/13 20:19:34 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/13 20:19:34 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore master@192.168.56.10
+26/12/13 20:19:34 WARN ObjectStore: Failed to get database global_temp, returning NoSuchObjectException
+26/12/13 20:20:08 WARN MemoryStore: Not enough space to cache rdd_135_1 in memory! (computed 7.8 MiB so far)
+26/12/13 20:20:09 WARN MemoryStore: Not enough space to cache rdd_135_1 in memory! (computed 11.7 MiB so far)
+26/12/13 20:20:10 WARN MemoryStore: Not enough space to cache rdd_135_1 in memory! (computed 11.7 MiB so far)
+26/12/13 20:20:11 WARN MemoryStore: Not enough space to cache rdd_135_1 in memory! (computed 11.7 MiB so far)
+26/12/13 20:20:17 WARN MemoryStore: Not enough space to cache rdd_215_7 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:17 WARN BlockManager: Persisting block rdd_215_7 to disk instead.
+26/12/13 20:20:18 WARN MemoryStore: Not enough space to cache rdd_215_7 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:18 WARN MemoryStore: Not enough space to cache rdd_215_1 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:19 WARN MemoryStore: Not enough space to cache rdd_215_7 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:19 WARN MemoryStore: Not enough space to cache rdd_215_1 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:20 WARN MemoryStore: Not enough space to cache rdd_215_7 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:20 WARN MemoryStore: Not enough space to cache rdd_215_1 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:21 WARN MemoryStore: Not enough space to cache rdd_215_7 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:22 WARN MemoryStore: Not enough space to cache rdd_215_1 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:23 WARN MemoryStore: Not enough space to cache rdd_215_7 in memory! (computed 13.0 MiB so far)
+26/12/13 20:20:30 WARN MemoryStore: Not enough space to cache rdd_295_5 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:30 WARN BlockManager: Persisting block rdd_295_5 to disk instead.
+26/12/13 20:20:30 WARN MemoryStore: Not enough space to cache rdd_295_6 in memory! (computed 11.5 MiB so far)
+26/12/13 20:20:30 WARN BlockManager: Persisting block rdd_295_6 to disk instead.
+26/12/13 20:20:30 WARN MemoryStore: Not enough space to cache rdd_295_7 in memory! (computed 7.7 MiB so far)
+26/12/13 20:20:30 WARN BlockManager: Persisting block rdd_295_7 to disk instead.
+26/12/13 20:20:30 WARN MemoryStore: Not enough space to cache rdd_295_6 in memory! (computed 5.1 MiB so far)
+26/12/13 20:20:31 WARN MemoryStore: Not enough space to cache rdd_295_7 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:31 WARN MemoryStore: Not enough space to cache rdd_295_0 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:32 WARN MemoryStore: Not enough space to cache rdd_295_7 in memory! (computed 1541.0 KiB so far)
+26/12/13 20:20:32 WARN MemoryStore: Not enough space to cache rdd_295_6 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:33 WARN MemoryStore: Not enough space to cache rdd_295_0 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:34 WARN MemoryStore: Not enough space to cache rdd_295_7 in memory! (computed 1541.0 KiB so far)
+26/12/13 20:20:34 WARN MemoryStore: Not enough space to cache rdd_295_6 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:34 WARN MemoryStore: Not enough space to cache rdd_295_0 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:35 WARN MemoryStore: Not enough space to cache rdd_295_6 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:36 WARN MemoryStore: Not enough space to cache rdd_295_7 in memory! (computed 1541.0 KiB so far)
+26/12/13 20:20:36 WARN MemoryStore: Not enough space to cache rdd_295_0 in memory! (computed 17.8 MiB so far)
+26/12/13 20:20:37 WARN MemoryStore: Not enough space to cache rdd_295_6 in memory! (computed 7.7 MiB so far)
+26/12/13 20:20:37 WARN MemoryStore: Not enough space to cache rdd_295_7 in memory! (computed 7.7 MiB so far)
+26/12/13 20:20:42 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.

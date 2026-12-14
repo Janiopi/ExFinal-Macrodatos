@@ -1,0 +1,53 @@
+26/12/13 20:12:47 INFO HiveConf: Found configuration file null
+26/12/13 20:12:47 INFO SparkContext: Running Spark version 3.5.8
+26/12/13 20:12:47 INFO SparkContext: OS info Linux, 5.15.0-198-generic, amd64
+26/12/13 20:12:47 INFO SparkContext: Java version 11.0.32.1
+26/12/13 20:12:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/13 20:12:48 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/13 20:12:48 INFO ResourceUtils: ==============================================================
+26/12/13 20:12:48 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/13 20:12:48 INFO ResourceUtils: ==============================================================
+26/12/13 20:12:48 INFO SparkContext: Submitted application: SIEN Q2 local-disco-local
+26/12/13 20:12:48 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/13 20:12:48 INFO ResourceProfile: Limiting resource is cpu
+26/12/13 20:12:48 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/13 20:12:48 INFO SecurityManager: Changing view acls to: master
+26/12/13 20:12:48 INFO SecurityManager: Changing modify acls to: master
+26/12/13 20:12:48 INFO SecurityManager: Changing view acls groups to: 
+26/12/13 20:12:48 INFO SecurityManager: Changing modify acls groups to: 
+26/12/13 20:12:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: master; groups with view permissions: EMPTY; users with modify permissions: master; groups with modify permissions: EMPTY
+26/12/13 20:12:48 INFO Utils: Successfully started service 'sparkDriver' on port 41185.
+26/12/13 20:12:48 INFO SparkEnv: Registering MapOutputTracker
+26/12/13 20:12:48 INFO SparkEnv: Registering BlockManagerMaster
+26/12/13 20:12:48 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/13 20:12:48 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/13 20:12:48 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/13 20:12:48 INFO DiskBlockManager: Created local directory at /home/master/spark-tmp/blockmgr-b0e4ab50-38f6-4ecb-abf4-c8d7849a9d98
+26/12/13 20:12:48 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/12/13 20:12:48 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/13 20:12:48 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/13 20:12:48 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/13 20:12:49 INFO SparkContext: Added JAR file:/home/master/cc531-final/build/sien.jar at spark://master:41185/jars/sien.jar with timestamp 1797192767984
+26/12/13 20:12:49 INFO Executor: Starting executor ID driver on host master
+26/12/13 20:12:49 INFO Executor: OS info Linux, 5.15.0-198-generic, amd64
+26/12/13 20:12:49 INFO Executor: Java version 11.0.32.1
+26/12/13 20:12:49 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/13 20:12:49 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@6c8dbf56 for default.
+26/12/13 20:12:49 INFO Executor: Fetching spark://master:41185/jars/sien.jar with timestamp 1797192767984
+26/12/13 20:12:49 INFO TransportClientFactory: Successfully created connection to master/192.168.56.10:41185 after 40 ms (0 ms spent in bootstraps)
+26/12/13 20:12:49 INFO Utils: Fetching spark://master:41185/jars/sien.jar to /home/master/spark-tmp/spark-81ea71a9-e1d1-4033-8215-e0f87cacf7d3/userFiles-935f7ae2-4337-4047-9e3f-3e0aaa4693df/fetchFileTemp12892759969794922209.tmp
+26/12/13 20:12:49 INFO Executor: Adding file:/home/master/spark-tmp/spark-81ea71a9-e1d1-4033-8215-e0f87cacf7d3/userFiles-935f7ae2-4337-4047-9e3f-3e0aaa4693df/sien.jar to class loader default
+26/12/13 20:12:49 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40491.
+26/12/13 20:12:49 INFO NettyBlockTransferService: Server created on master:40491
+26/12/13 20:12:49 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/13 20:12:49 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, master, 40491, None)
+26/12/13 20:12:49 INFO BlockManagerMasterEndpoint: Registering block manager master:40491 with 127.2 MiB RAM, BlockManagerId(driver, master, 40491, None)
+26/12/13 20:12:49 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, master, 40491, None)
+26/12/13 20:12:49 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, master, 40491, None)
+26/12/13 20:12:49 INFO SingleEventLogFileWriter: Logging events to file:/home/master/cc531-final/runtime/local/eventos/local-1797192769071.inprogress
+26/12/13 20:12:51 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/13 20:12:51 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/13 20:12:54 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/13 20:12:54 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore master@192.168.56.10
+26/12/13 20:12:54 WARN ObjectStore: Failed to get database global_temp, returning NoSuchObjectException
+26/12/13 20:13:20 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.

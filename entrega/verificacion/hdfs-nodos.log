@@ -1,0 +1,62 @@
+Configured Capacity: 25147228160 (23.42 GB)
+Present Capacity: 6452431644 (6.01 GB)
+DFS Remaining: 4016562176 (3.74 GB)
+DFS Used: 2435869468 (2.27 GB)
+DFS Used%: 37.75%
+Replicated Blocks:
+	Under replicated blocks: 6
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (2):
+
+Name: 192.168.56.11:9866 (worker1)
+Hostname: worker1
+Decommission Status : Normal
+Configured Capacity: 12573614080 (11.71 GB)
+DFS Used: 1217964828 (1.13 GB)
+Non DFS Used: 8802653412 (8.20 GB)
+DFS Remaining: 1891975168 (1.76 GB)
+DFS Used%: 9.69%
+DFS Remaining%: 15.05%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Sun Dec 13 20:31:46 UTC 2026
+Last Block Report: Sun Dec 13 18:25:09 UTC 2026
+Num of Blocks: 2382
+
+
+Name: 192.168.56.12:9866 (worker2)
+Hostname: worker2
+Decommission Status : Normal
+Configured Capacity: 12573614080 (11.71 GB)
+DFS Used: 1217904640 (1.13 GB)
+Non DFS Used: 8570101760 (7.98 GB)
+DFS Remaining: 2124587008 (1.98 GB)
+DFS Used%: 9.69%
+DFS Remaining%: 16.90%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Sun Dec 13 20:31:46 UTC 2026
+Last Block Report: Sun Dec 13 19:16:57 UTC 2026
+Num of Blocks: 2382
+
+

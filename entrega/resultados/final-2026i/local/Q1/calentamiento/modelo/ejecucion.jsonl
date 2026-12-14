@@ -1,0 +1,1 @@
+{"consulta":"Q1","perfil":"local-disco-local","lote":"2026-I","app_id":"local-1797192582771","spark":"3.5.8","vista":"ml_regresion","train":925505,"validation":203666,"test":217254,"seleccion":24,"referencia":11.805292883344915,"semilla":531,"particiones":8,"preparacion_s":19.876982811,"ajuste_s":14.817872435,"evaluacion_s":1.505338617,"total_s":36.200196741}

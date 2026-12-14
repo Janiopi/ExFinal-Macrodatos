@@ -1,0 +1,54 @@
+26/12/13 20:07:50 INFO HiveConf: Found configuration file null
+26/12/13 20:07:51 INFO SparkContext: Running Spark version 3.5.8
+26/12/13 20:07:51 INFO SparkContext: OS info Linux, 5.15.0-198-generic, amd64
+26/12/13 20:07:51 INFO SparkContext: Java version 11.0.32.1
+26/12/13 20:07:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/13 20:07:51 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/13 20:07:51 INFO ResourceUtils: ==============================================================
+26/12/13 20:07:51 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/13 20:07:51 INFO ResourceUtils: ==============================================================
+26/12/13 20:07:51 INFO SparkContext: Submitted application: SIEN Q1 cluster-hdfs
+26/12/13 20:07:51 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 512, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/13 20:07:51 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/13 20:07:51 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/13 20:07:51 INFO SecurityManager: Changing view acls to: master
+26/12/13 20:07:51 INFO SecurityManager: Changing modify acls to: master
+26/12/13 20:07:51 INFO SecurityManager: Changing view acls groups to: 
+26/12/13 20:07:51 INFO SecurityManager: Changing modify acls groups to: 
+26/12/13 20:07:51 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: master; groups with view permissions: EMPTY; users with modify permissions: master; groups with modify permissions: EMPTY
+26/12/13 20:07:51 INFO Utils: Successfully started service 'sparkDriver' on port 40911.
+26/12/13 20:07:51 INFO SparkEnv: Registering MapOutputTracker
+26/12/13 20:07:51 INFO SparkEnv: Registering BlockManagerMaster
+26/12/13 20:07:52 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/13 20:07:52 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/13 20:07:52 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/13 20:07:52 INFO DiskBlockManager: Created local directory at /home/master/spark-tmp/blockmgr-6153529f-9047-4a23-b9ae-3892eb532449
+26/12/13 20:07:52 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/12/13 20:07:52 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/13 20:07:52 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/13 20:07:52 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/13 20:07:52 INFO SparkContext: Added JAR file:/home/master/cc531-final/build/sien.jar at spark://master:40911/jars/sien.jar with timestamp 1797192471173
+26/12/13 20:07:52 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://master:7077...
+26/12/13 20:07:52 INFO TransportClientFactory: Successfully created connection to master/192.168.56.10:7077 after 39 ms (0 ms spent in bootstraps)
+26/12/13 20:07:52 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261213200752-0012
+26/12/13 20:07:52 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261213200752-0012/0 on worker-20261213155701-192.168.56.12-37573 (192.168.56.12:37573) with 1 core(s)
+26/12/13 20:07:52 INFO StandaloneSchedulerBackend: Granted executor ID app-20261213200752-0012/0 on hostPort 192.168.56.12:37573 with 1 core(s), 512.0 MiB RAM
+26/12/13 20:07:52 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261213200752-0012/1 on worker-20261213155636-192.168.56.11-38227 (192.168.56.11:38227) with 1 core(s)
+26/12/13 20:07:52 INFO StandaloneSchedulerBackend: Granted executor ID app-20261213200752-0012/1 on hostPort 192.168.56.11:38227 with 1 core(s), 512.0 MiB RAM
+26/12/13 20:07:52 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40421.
+26/12/13 20:07:52 INFO NettyBlockTransferService: Server created on master:40421
+26/12/13 20:07:52 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/13 20:07:52 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, master, 40421, None)
+26/12/13 20:07:52 INFO BlockManagerMasterEndpoint: Registering block manager master:40421 with 127.2 MiB RAM, BlockManagerId(driver, master, 40421, None)
+26/12/13 20:07:52 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, master, 40421, None)
+26/12/13 20:07:52 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, master, 40421, None)
+26/12/13 20:07:52 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261213200752-0012/1 is now RUNNING
+26/12/13 20:07:52 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261213200752-0012/0 is now RUNNING
+26/12/13 20:07:53 INFO SingleEventLogFileWriter: Logging events to file:/home/master/cc531-final/runtime/cluster/eventos/app-20261213200752-0012.inprogress
+26/12/13 20:07:53 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/13 20:07:57 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/13 20:07:57 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/13 20:08:00 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/13 20:08:00 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore master@192.168.56.10
+26/12/13 20:08:00 WARN ObjectStore: Failed to get database global_temp, returning NoSuchObjectException
+26/12/13 20:08:42 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.

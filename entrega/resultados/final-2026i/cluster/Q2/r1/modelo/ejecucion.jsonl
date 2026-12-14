@@ -1,0 +1,1 @@
+{"consulta":"Q2","perfil":"cluster-hdfs","lote":"2026-I","app_id":"app-20261213201200-0015","spark":"3.5.8","vista":"ml_regresion","train":925505,"validation":203666,"test":217254,"seleccion":24,"referencia":11.805292883344915,"semilla":531,"particiones":8,"preparacion_s":23.241311912,"ajuste_s":12.652181552,"evaluacion_s":3.143648276,"total_s":39.037144757}

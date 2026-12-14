@@ -1,0 +1,3 @@
+Misma consulta, mismas huellas de regresión y clasificación.
+Clúster app-20261213203057-0026: 31 tareas exitosas en worker1 y 34 en worker2.
+Local local-1797193885685: 65 tareas exitosas en master.
